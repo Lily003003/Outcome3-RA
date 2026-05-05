@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RA Outcome3 - GitHub Version</title>
+</head>
+<body>
+    <div id="result"></div>
+<script>
+window.onload = async function() {
+    try {
+        let xmlPath = "learning_records.xml";
+        let xslPath = "style.xsl";
+
+        let xmlResponse = await fetch(xmlPath);
+        let xmlText = await xmlResponse.text();
+        let xml = new DOMParser().parseFromString(xmlText, "text/xml");
+
+        let xslResponse = await fetch(xslPath);
+        let xslText = await xslResponse.text();
+        let xsl = new DOMParser().parseFromString(xslText, "text/xml");
+
+        let processor = new XSLTProcessor();
+        processor.importStylesheet(xsl);
+        let output = processor.transformToFragment(xml, document);
+        document.getElementById("result").appendChild(output);
+    } catch(err) {
+        document.getElementById("result").innerText = "Error: " + err;
+    }
+}
+</script>
+</body>
+</html>
